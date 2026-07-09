@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProManage AI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ===== СТРАНИЦА ЛОГИНА ===== -->
+        <div id="loginPage" class="page active">
+            <div class="card">
+                <h1>🚀 ProManage AI</h1>
+                <p class="subtitle">Вход в систему</p>
+                <div id="loginError" class="error hidden"></div>
+                <form id="loginForm">
+                    <input type="email" id="email" placeholder="Email" required>
+                    <input type="password" id="password" placeholder="Пароль" required>
+                    <button type="submit">Войти</button>
+                </form>
+                <p class="note">Тестовый вход: <strong>test@test.com</strong> / 123456</p>
+            </div>
+        </div>
+
+        <!-- ===== СТРАНИЦА ПРОЕКТОВ ===== -->
+        <div id="projectsPage" class="page">
+            <!-- Навигация -->
+            <nav>
+                <div class="nav-left">
+                    <span class="logo">🚀 ProManage AI</span>
+                </div>
+                <div class="nav-right">
+                    <span id="userName" class="user-name"></span>
+                    <button id="logoutBtn" class="logout-btn">Выйти</button>
+                </div>
+            </nav>
+
+            <!-- Контент -->
+            <div class="container">
+                <div class="header">
+                    <h2>📁 Мои проекты</h2>
+                    <button id="showCreateProject" class="btn-primary">+ Создать проект</button>
+                </div>
+
+                <!-- Форма создания проекта (скрыта по умолчанию) -->
+                <div id="createProjectForm" class="form-card hidden">
+                    <h3>Новый проект</h3>
+                    <form id="projectForm">
+                        <input type="text" id="projectTitle" placeholder="Название проекта" required>
+                        <textarea id="projectDescription" placeholder="Описание"></textarea>
+                        <div class="form-actions">
+                            <button type="button" id="cancelProject" class="btn-secondary">Отмена</button>
+                            <button type="submit" class="btn-primary">Создать</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Список проектов -->
+                <div id="projectsList" class="projects-grid">
+                    <p class="loading">Загрузка...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== МОДАЛЬНОЕ ОКНО ЗАДАЧ ===== -->
+        <div id="taskModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2 id="modalProjectTitle">Задачи проекта</h2>
+                
+                <!-- Форма создания задачи -->
+                <form id="taskForm" class="task-form">
+                    <input type="text" id="taskTitle" placeholder="Название задачи" required>
+                    <textarea id="taskDescription" placeholder="Описание"></textarea>
+                    <select id="taskPriority">
+                        <option value="low">Низкий</option>
+                        <option value="medium" selected>Средний</option>
+                        <option value="high">Высокий</option>
+                    </select>
+                    <button type="submit" class="btn-primary">Добавить задачу</button>
+                </form>
+
+                <!-- Список задач -->
+                <div id="tasksList" class="tasks-list">
+                    <p class="loading">Загрузка...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
